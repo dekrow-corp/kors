@@ -99,6 +99,8 @@ Note : C2.6 n'impose pas le format (section 6). L'URI de l'espace de noms identi
 
 Note : C5.3 ne dit pas quel service sert l'API. Dans un système sans base de données partagée (C2.3), chaque propriétaire peut servir ses propres données, ou un service dédié peut servir les données de plusieurs propriétaires. Dans les deux cas, le service qui sert l'API est un service comme un autre et satisfait C1 à C5.
 
+Note : l'API de C5.3 peut servir moins que ce que le système a détenu au fil du temps, par exemple seulement les entités d'une période de rétention. Une telle limite fait partie de la documentation de l'API. L'export de C5.2 n'a pas cette limite : il couvre toutes les données.
+
 ## 5. La frontière
 
 Un KORS vit rarement seul : l'usine a un ERP, des machines, parfois un historian ou un PLM existant. Ces systèmes ne sont pas KORS et n'ont pas à l'être.
@@ -190,7 +192,7 @@ Note sur B3.1 : dans i3X 1.0, un serveur prend en charge toutes les méthodes d'
 
 Note sur B3.5 : i3X exige qu'un elementId soit unique dans tout l'espace d'adressage d'un serveur, types compris. Les identifiants de C2.4 peuvent n'être uniques qu'au sein d'un type d'entité. D'où une règle plutôt qu'une égalité. Quand les identifiants sont déjà uniques dans tout le système, la règle peut être l'identité.
 
-Note sur B3.8 : chaque propriétaire peut exposer un serveur i3X pour ses propres données, ou un service dédié peut exposer un seul serveur pour les données de plusieurs propriétaires. Le second cas est une façade, et B3.8 est écrite pour lui.
+Note sur B3.8 : chaque propriétaire peut exposer un serveur i3X pour ses propres données, ou un service dédié peut exposer un seul serveur pour les données de plusieurs propriétaires. Le second cas est une façade, et B3.8 est écrite pour lui. Quand plusieurs serveurs sont exposés, B3.1 à B3.7 s'appliquent à chacun pour les données qu'il sert.
 
 Ce que ce binding ne couvre pas. i3X modélise des objets et leurs valeurs. Il ne modélise ni commandes ni transactions métier : démarrer un ordre de fabrication ou clore une non-conformité, ce n'est pas écrire une valeur. Le binding couvre donc l'accès aux données, qui est ce que demande C5.3, et non toute l'API d'un service. Il ne remplace pas les événements de C1 : un abonnement i3X dit à un client qu'une valeur a changé ; ce n'est pas un événement métier publié selon un contrat. Il ne remplace pas l'export de C5.2.
 

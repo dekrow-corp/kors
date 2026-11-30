@@ -97,6 +97,8 @@ Note: C2.6 does not prescribe the format (section 6). The namespace URI identifi
 
 Note: C5.3 does not say which service serves the API. In a system with no shared database (C2.3), each owner may serve its own data, or a dedicated service may serve the data of several owners. In both cases the service that serves the API is a service like any other and satisfies C1 to C5.
 
+Note: the API of C5.3 may serve less than the system has ever held, for example only the entities of a retention period. Such a limit is part of the documentation of the API. The export of C5.2 has no such limit: it covers all the data.
+
 ## 5. The boundary
 
 A KORS rarely lives alone: the plant has an ERP, machines, sometimes a historian or an existing PLM. These systems are not KORS and do not have to be.
@@ -188,7 +190,7 @@ Note on B3.1: in i3X 1.0, a server supports all the exploratory methods, the rea
 
 Note on B3.5: i3X requires an elementId to be unique across the whole address space of a server, types included. Identifiers under C2.4 may only be unique within one type of entity. Hence a rule rather than an equality. Where the identifiers are already unique across the system, the rule can be the identity.
 
-Note on B3.8: each owner may expose an i3X server for its own data, or one dedicated service may expose a single server for the data of several owners. The second case is a facade, and B3.8 is written for it.
+Note on B3.8: each owner may expose an i3X server for its own data, or one dedicated service may expose a single server for the data of several owners. The second case is a facade, and B3.8 is written for it. Where several servers are exposed, B3.1 to B3.7 apply to each of them for the data it serves.
 
 What this binding does not cover. i3X models objects and their values. It does not model commands or business transactions: starting a work order or closing a non-conformance is not the writing of a value. The binding therefore covers access to data, which is what C5.3 asks, and not the whole API of a service. It does not replace the events of C1: an i3X subscription tells a client that a value has changed; it is not a business event published under a contract. It does not replace the export of C5.2.
 

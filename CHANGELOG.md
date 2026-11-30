@@ -17,7 +17,7 @@ Conformance remains self-declared (7.4 is unchanged). A manifest that validates 
 
 Requirements changed:
 
-- **C5.3** (text changed, same identifier). The requirement that a documented access API MUST exist is kept. Added: as a minimum, the API MUST allow a client to discover the types of the common vocabulary and to read the shared entities. The SHOULD on following an open standard is kept; the example of i3X is replaced by a reference to the i3X binding. A note says that C5.3 does not prescribe which service serves the API. The checklist gains a row for C5.3. This change is stricter: a system whose API met C5.3 in 0.1 without offering type discovery and entity reads does not meet C5.3 in 0.2.
+- **C5.3** (text changed, same identifier). The requirement that a documented access API MUST exist is kept. Added: as a minimum, the API MUST allow a client to discover the types of the common vocabulary and to read the shared entities. The SHOULD on following an open standard is kept; the example of i3X is replaced by a reference to the i3X binding. A note says that C5.3 does not prescribe which service serves the API. A second note says that a limit on what the API serves, such as a retention period, is documented with the API, while the export of C5.2 covers all the data. The checklist gains a row for C5.3. This change is stricter: a system whose API met C5.3 in 0.1 without offering type discovery and entity reads does not meet C5.3 in 0.2.
 
 Sections added:
 
