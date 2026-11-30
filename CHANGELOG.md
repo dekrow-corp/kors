@@ -29,6 +29,10 @@ Sections added:
 - The former sections 8 to 15 are now sections 9 to 16. Section 7 keeps its number, so clauses 7.1 to 7.5 keep theirs. The only change to their text is the cross-reference in 7.3, which now points to section 9 (checklist).
 - `schemas/`: JSON Schema of the conformance manifest and a fictional example. The schemas are licensed under Apache-2.0; the texts stay under CC BY 4.0.
 - CONFORMANCE.md: rules for the manifest and for bindings, updated statement template.
+- Rationale: new section 11.2, "KORS and i3X". "Why a name" becomes 11.3.
+- Related work: O-PAS and i3X now have separate entries.
+- Examples: the conforming example mentions its manifest; a new counter-example shows that exposing i3X does not make a monolith a KORS.
+- Open questions: "Conformance tooling" is replaced by "Test suite", since the manifest is now required. Added: registry of bindings, other candidate bindings (AsyncAPI, B2MML). The minimal core of the vocabulary stays open and is planned as a separate publication.
 - References: CloudEvents and i3X now point to the exact versions the bindings target, and are normative for a system that claims the corresponding binding.
 
 ## 0.1, 18 November 2026

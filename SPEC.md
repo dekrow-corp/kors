@@ -217,9 +217,10 @@ What this binding does not cover. i3X models objects and their values. It does n
 
 ## 10. Examples
 
-- **Satisfies all five**: an MES and a QMS from two different vendors. Each has its own database, publishes its events under versioned contracts in an ISA-95 vocabulary, and offers a full export. The QMS reacts to "part scrapped" without the MES knowing it exists. The ERP is connected through an adapter.
+- **Satisfies all five**: an MES and a QMS from two different vendors. Each has its own database, publishes its events under versioned contracts in an ISA-95 vocabulary, and offers a full export. The QMS reacts to "part scrapped" without the MES knowing it exists. The ERP is connected through an adapter. The conformance claim comes with a manifest that lists the MES, the QMS and the adapter.
 - **Does not qualify (two out of five at best)**: a monolithic MES plugged into a UNS. Data flows (C1 partly, C5 possibly), but the vocabulary is limited to a topic hierarchy (C2 no), and the functions cannot be deployed separately (C3 and C4 no).
 - **Does not qualify**: a "modular" suite from a single vendor whose modules share one database. The modularity is commercial (C4 in appearance), but C2.3 and C3 are violated.
+- **Does not qualify**: a monolithic MES that exposes an i3X API. Its data can be read in a standard way (C5.3), but nothing is published as events (C1 no) and the functions cannot be deployed separately (C3 and C4 no). A binding is a way to satisfy a requirement, not a substitute for the criteria.
 
 ## 11. Rationale
 
@@ -231,7 +232,17 @@ KORS places the constraint one level up, on the applications themselves. A UNS c
 
 > The UNS answers "how do I bring my data together". KORS answers "how do I build production tools that never need to be integrated with one another".
 
-### 11.2 Why a name
+### 11.2 KORS and i3X
+
+i3X is a common API, defined by CESMII, for access to a platform of contextualized manufacturing data. A client explores namespaces, object types, relationship types and objects, reads current and historical values, and subscribes to changes. Its aim is portability: an application written against one platform works against another.
+
+i3X describes how data is read once a platform holds it. It says nothing about how the applications that produce that data are built: which service owns which data, how services tell one another what happened, whether they can be deployed and replaced separately, whether the customer can export its data and choose its hosting. A monolithic MES can expose i3X and remain a monolith.
+
+The two are complementary. KORS constrains how Level 3 applications are built; i3X standardizes how their data is read. A KORS can expose i3X, and section 8 says how. i3X alone does not make a KORS.
+
+> The UNS answers "how do I bring my data together". i3X answers "how does an application read that data in the same way on every platform". KORS answers "how do I build production tools that never need to be integrated with one another".
+
+### 11.3 Why a name
 
 Every vendor already says "modular" and "open", and neither word commits to anything. A precise name with five criteria that a third party can check does commit: a system satisfies them or it does not.
 
@@ -250,8 +261,9 @@ None of the individual properties required by KORS is new. Each has a name and a
 - **Domain-Driven Design** [DDD]: the published language at the boundaries, the bounded context and the anti-corruption layer.
 - **Self-Contained Systems and microservices** [SCS]: autonomous units with no shared database that prefer asynchronous communication.
 - **MACH** [MACH]: an architecture label defined by a short list of principles rather than by a product.
-- **O-PAS and i3X** [OPAS] [I3X]: the method, with normative requirements and verifiable conformance.
-- **CloudEvents and AsyncAPI** [CLOUDEVENTS] [ASYNCAPI]: vendor-neutral ways to describe event envelopes and event-driven contracts.
+- **O-PAS** [OPAS]: the method, with normative requirements and verifiable conformance.
+- **i3X** [I3X]: a common API for access to contextualized manufacturing data, published with an executable conformance test suite. KORS uses it as an optional binding (section 8).
+- **CloudEvents and AsyncAPI** [CLOUDEVENTS] [ASYNCAPI]: vendor-neutral ways to describe event envelopes and event-driven contracts. KORS uses CloudEvents as an optional binding (section 8).
 - **Regulation (EU) 2023/2854 (Data Act)** [DATAACT]: the legal expression of the customer's right to access, export and move its data.
 
 What KORS adds: the obligation to hold these properties together at the level of production applications, a name for that conjunction, and a definition that a third party can verify.
@@ -262,10 +274,12 @@ This specification does not define security mechanisms. Opening contracts and da
 
 ## 14. Open questions
 
-- **Minimal core of the vocabulary**: which ISA-95 entities are mandatory? Proposal: equipment, material and lot, personnel, work order, process segment, non-conformance.
+- **Minimal core of the vocabulary**: which ISA-95 entities are mandatory? Proposal: equipment, material and lot, personnel, work order, process segment, non-conformance. C2.6 says in which form a vocabulary is published, not what it contains. A reference core is planned as a separate publication.
 - **Use of ISA-95**: this specification cites the concepts and the parts of the standard without reproducing its text.
-- **Conformance tooling**: checklist only, or an automatable test suite in the longer term.
+- **Test suite**: the manifest makes a claim readable by a program, not verified by one. An automatable test suite, such as the one i3X publishes for its API, remains to be defined.
 - **Registry of extensions**: where named sector extensions (C2.5) are published and how their names are kept unique.
+- **Registry of bindings**: bindings are defined in this document for now. Where later bindings are published, and how their names and versions are kept unique, is open.
+- **Other bindings**: candidates include AsyncAPI for the description of event contracts (C1.2) and B2MML for the vocabulary (C2.6).
 - **Governance**: see [GOVERNANCE.md](GOVERNANCE.md).
 
 ## 15. References

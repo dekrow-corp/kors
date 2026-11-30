@@ -4,7 +4,7 @@
 
 **Kernel for Operations and Resources System.** An architecture concept for production software. Not a technology, not a product.
 
-The UNS answers "how do I bring my data together". KORS answers "how do I build production tools that never need to be integrated with one another".
+The UNS answers "how do I bring my data together". i3X answers "how does an application read that data in the same way on every platform". KORS answers "how do I build production tools that never need to be integrated with one another".
 
 The usual reflex in a plant is to buy software one piece at a time, then pay someone to make the pieces talk. It works, more or less, until the next upgrade. KORS takes the problem the other way round: instead of connecting applications after the fact, services are built from the start on a shared vocabulary and shared events.
 
@@ -20,6 +20,15 @@ A system may call itself KORS if it satisfies all five. Not four out of five.
 
 The full definition, the checklist and the examples are in [SPEC.md](SPEC.md).
 
+## Bindings
+
+Some requirements can be met with a standard that already exists. A binding says how. Version 0.2 defines two:
+
+- **CloudEvents** for the fields every event must carry (C1.6).
+- **i3X** for the access API (C5.3).
+
+No binding is required. A system that claims one satisfies all its rules. KORS and i3X are complementary: KORS constrains how production applications are built, i3X standardizes how their data is read. A KORS can expose i3X; i3X alone does not make a KORS.
+
 ## What KORS is not
 
 - **A technology.** NATS, Kafka, MQTT or Dapr can be used to build one. They are interchangeable.
@@ -30,7 +39,7 @@ The full definition, the checklist and the examples are in [SPEC.md](SPEC.md).
 
 | File | Content |
 |---|---|
-| [SPEC.md](SPEC.md) | The specification: definitions, the five criteria, conformance, checklist, related work |
+| [SPEC.md](SPEC.md) | The specification: definitions, the five criteria, conformance, bindings, checklist, related work |
 | [CONFORMANCE.md](CONFORMANCE.md) | How to state that a system is KORS, with a statement template |
 | [schemas/](schemas/) | JSON Schema of the conformance manifest, with an example (Apache-2.0) |
 | [CHANGELOG.md](CHANGELOG.md) | Every change to the specification, version by version |
