@@ -72,6 +72,7 @@ Les schémas de [schemas/](../../schemas/) font exception. Ils sont faits pour �
 Chaque version est archivée sur Zenodo avec un DOI :
 
 - Toutes versions : [10.5281/zenodo.24351682](https://doi.org/10.5281/zenodo.24351682)
+- Version 0.2 : [10.5281/zenodo.24685524](https://doi.org/10.5281/zenodo.24685524)
 - Version 0.1 : [10.5281/zenodo.24351683](https://doi.org/10.5281/zenodo.24351683)
 
 Pour citer une version précise, utilisez son DOI ou [CITATION.cff](../../CITATION.cff).

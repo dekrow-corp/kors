@@ -68,6 +68,7 @@ The schemas in [schemas/](schemas/) are the exception. They are meant to be embe
 Each release is archived on Zenodo with a DOI:
 
 - All versions: [10.5281/zenodo.24351682](https://doi.org/10.5281/zenodo.24351682)
+- Version 0.2: [10.5281/zenodo.24685524](https://doi.org/10.5281/zenodo.24685524)
 - Version 0.1: [10.5281/zenodo.24351683](https://doi.org/10.5281/zenodo.24351683)
 
 To cite a precise version, use its DOI or [CITATION.cff](CITATION.cff).
