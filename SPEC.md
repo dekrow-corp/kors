@@ -54,8 +54,11 @@ Each requirement has a stable identifier (C1.1, C3.4...). Identifiers are never 
 - **C1.5** The transport is not prescribed (MQTT, NATS, Kafka, AMQP or any other).
 - **C1.6** Every event MUST carry at least: a unique identifier, its type, the version of its contract, the time the fact occurred, and the identity of the publishing service.
 - **C1.7** Consumers SHOULD tolerate duplicated and out-of-order events. The delivery guarantees a service offers SHOULD be stated in its contracts.
+- **C1.8** Each service MUST document its main function and every synchronous dependency it has on another service.
 
 Note: C1.4 applies between services. An adapter (section 5) may read or write files when that is the only interface an external system offers; what it exchanges with the other services is events.
+
+Note: C1.8 is what makes C1.3 testable. The main function a service declares is the one that must survive when another service is stopped, and the declared dependencies say which services to stop.
 
 ### C2. Common vocabulary at the boundaries
 
@@ -119,7 +122,8 @@ A template for conformance statements is provided in [CONFORMANCE.md](CONFORMANC
 | # | Question | Expected evidence |
 |---|---|---|
 | C1 | Are state changes published by their owner? | List of published, versioned event contracts |
-| C1 | Does a service keep working when another is stopped? | Test: stop one service, verify that the others still perform their main function |
+| C1 | Is the main function of each service stated, with its synchronous dependencies? | For each service, its documented main function and the list of its synchronous dependencies on other services |
+| C1 | Does a service keep working when another is stopped? | Test: stop one service, verify that the others still perform their documented main function |
 | C1 | Can an event be identified and traced to its source? | Sample events showing identifier, type, contract version, occurrence time and publisher |
 | C2 | Do contracts refer to a documented common vocabulary? | Published vocabulary, deviations from ISA-95 listed |
 | C2 | Is there a database shared between services? | Deployment diagram: one database per service |

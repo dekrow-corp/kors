@@ -6,6 +6,10 @@ All changes to the KORS specification are recorded here, most recent first.
 
 The five criteria are unchanged. No requirement identifier of version 0.1 is renumbered or reused.
 
+Requirements added:
+
+- **C1.8** (new): each service MUST document its main function and every synchronous dependency it has on another service. This makes C1.3 testable; the text of C1.3 is unchanged. The checklist gains the corresponding evidence, and the isolation test now refers to the documented main function.
+
 ## 0.1, 18 November 2026
 
 First public version.
