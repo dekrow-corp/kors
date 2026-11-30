@@ -45,7 +45,7 @@ KORS was conceived and named by Sean Lamet in 2026. This repository is its first
 
 It is published by [Dekrow](https://dekrow.com) ([dekrow-corp](https://github.com/dekrow-corp) on GitHub), which is its first user, not its owner.
 
-KORS does not claim to have invented its building blocks. Events, a shared ISA-95 vocabulary, autonomous services, modular adoption and open data each have a history, acknowledged in [section 11 of the specification](SPEC.md#11-related-work-and-what-kors-owes-to-it). What originates here is the name, the definition of KORS as the conjunction of these five properties at the level of production applications, and the criteria that make it verifiable.
+KORS does not claim to have invented its building blocks. Events, a shared ISA-95 vocabulary, autonomous services, modular adoption and open data each have a history, acknowledged in [section 12 of the specification](SPEC.md#12-related-work-and-what-kors-owes-to-it). What originates here is the name, the definition of KORS as the conjunction of these five properties at the level of production applications, and the criteria that make it verifiable.
 
 ## License and citation
 

@@ -19,15 +19,15 @@ KORS (Kernel for Operations and Resources System) names an architecture property
 
 A system may call itself KORS if it satisfies the five criteria of section 4. All five, not four out of five.
 
-KORS constrains how applications are built so that they never need to be integrated with one another. It does not describe how to connect existing software after the fact, how to collect machine data, or how to organize a plant-wide data space. Those problems have their own answers, several of which are listed in section 11.
+KORS constrains how applications are built so that they never need to be integrated with one another. It does not describe how to connect existing software after the fact, how to collect machine data, or how to organize a plant-wide data space. Those problems have their own answers, several of which are listed in section 12.
 
-Sections 2 to 7 are normative. Sections 8 to 13 are informative.
+Sections 2 to 8 are normative. Sections 9 to 14 are informative.
 
 ## 2. Conformance language
 
 The key words MUST, MUST NOT, REQUIRED, SHALL, SHALL NOT, SHOULD, SHOULD NOT, RECOMMENDED, MAY and OPTIONAL in this document are to be interpreted as described in BCP 14 ([RFC 2119], [RFC 8174]) when, and only when, they appear in all capitals.
 
-Each requirement has a stable identifier (C1.1, C3.4...). Identifiers are never reused: a removed requirement leaves a gap.
+Each requirement has a stable identifier (C1.1, C3.4, B2.3...). Identifiers are never reused: a removed requirement leaves a gap.
 
 ## 3. Terminology
 
@@ -40,6 +40,7 @@ Each requirement has a stable identifier (C1.1, C3.4...). Identifiers are never 
 - **Extension**: a named addition to the common vocabulary, typically for an industry sector, that does not modify the core.
 - **Boundary**: the point where a system that is not KORS exchanges with a KORS.
 - **Adapter**: a service that sits on a boundary and translates between an external system and the common vocabulary.
+- **Binding**: a named way to satisfy one or more requirements with an existing standard (section 8). No binding is required.
 - **Customer**: the organization whose production the system manages and whose data it holds.
 - **Vendor**: the organization that supplies one or more services. A system may have several vendors, and the customer may be its own vendor.
 
@@ -110,18 +111,81 @@ A KORS rarely lives alone: the plant has an ERP, machines, sometimes a historian
 - The presence of a UNS.
 - A particular contract description format. CloudEvents, AsyncAPI, Protocol Buffers, JSON Schema or any other documented format is acceptable.
 - A particular format for the common vocabulary. JSON Schema, Protocol Buffers or any other documented, machine-readable format is acceptable.
+- Any binding (section 8). A system conforms with or without one.
 
 ## 7. Conformance
 
 - **7.1** A system conforms to a given version of this specification if it satisfies every MUST and MUST NOT requirement of sections 4 and 5. There is no partial conformance: a system that satisfies four criteria out of five is not KORS.
 - **7.2** A requirement expressed with SHOULD may be left unsatisfied only if the deviation and its reason are documented.
-- **7.3** A conformance claim MUST state the version of the specification, the scope of the claim (which services, which deployment) and where the evidence of section 8 can be consulted.
+- **7.3** A conformance claim MUST state the version of the specification, the scope of the claim (which services, which deployment) and where the evidence of section 9 can be consulted.
 - **7.4** Conformance is self-declared. This specification defines no certification body and no mark. A claim MUST NOT state or imply that it has been verified or endorsed by the authors of this specification.
 - **7.5** Conformance is a property of a deployed system, not of a single product. A product on its own can be described as "designed for KORS" if it satisfies every requirement that applies to an individual service.
 
 A template for conformance statements is provided in [CONFORMANCE.md](CONFORMANCE.md).
 
-## 8. Checklist
+## 8. Bindings
+
+Several requirements of section 4 can be satisfied with a standard that already exists. A binding says how, precisely enough for a third party to check it.
+
+### B1. Bindings in general
+
+- **B1.1** A binding is a named way to satisfy one or more requirements of section 4 with an existing standard. It states the requirements it covers and the version of the standard it targets. Its rules are versioned with this specification.
+- **B1.2** No binding is required. A system conforms to this specification with or without bindings, and MAY satisfy the same requirements by other means.
+- **B1.3** A system that claims a binding MUST satisfy every MUST and MUST NOT rule of that binding. Clause 7.2 applies to its SHOULD rules.
+- **B1.4** A binding adds rules. It never removes or relaxes a requirement of sections 4 and 5.
+- **B1.5** Only the bindings defined in this section can be claimed. Using a standard without claiming its binding is always permitted and needs no declaration.
+
+This version defines two bindings:
+
+| Binding | Name | Covers | Standard targeted |
+|---|---|---|---|
+| CloudEvents binding | `cloudevents` | C1.6 | CloudEvents 1.0 [CLOUDEVENTS] |
+| i3X binding | `i3x` | C5.3 | i3X 1.0 [I3X] |
+
+### B2. CloudEvents binding
+
+CloudEvents defines a common set of context attributes that describe an event independently of its payload. This binding uses them to carry the five fields that C1.6 requires.
+
+- **B2.1** Every event published by a service of the system MUST be a valid CloudEvent of version 1.0. The serialization and the transport remain free (C1.5).
+- **B2.2** The five fields of C1.6 MUST be carried by CloudEvents context attributes as follows:
+
+| Field required by C1.6 | CloudEvents attribute | Rule |
+|---|---|---|
+| Unique identifier | `id`, together with `source` | CloudEvents requires the pair `source` + `id` to be unique for each distinct event. That pair is the unique identifier of the event. |
+| Type | `type` | The type named in the contract of the event (C1.2). |
+| Version of the contract | `dataschema` | B2.3 |
+| Time the fact occurred | `time` | B2.4 |
+| Identity of the publishing service | `source` | B2.5 |
+
+- **B2.3** `dataschema` is optional in CloudEvents. Under this binding it MUST be present. Its value MUST be a URI that identifies the contract of the event at one given version: two versions of a contract MUST NOT share the same `dataschema` URI. The version MAY also appear in `type`.
+- **B2.4** `time` is optional in CloudEvents. Under this binding it MUST be present, and it MUST be the time the fact occurred, not the time the event was published. CloudEvents lets a producer fall back on another time when the time of the occurrence cannot be determined; this binding does not.
+- **B2.5** `source` MUST identify the publishing service. Two services MUST NOT publish under the same `source`. A service that publishes under several `source` values MUST document them. An absolute URI SHOULD be used.
+
+Note: CloudEvents lets an event that is sent again keep its `id`, and lets a consumer treat two events with the same `source` and `id` as duplicates. This is the mechanism C1.7 relies on.
+
+### B3. i3X binding
+
+i3X is an HTTP and JSON API through which a client explores an address space (namespaces, object types described in JSON Schema, relationship types and objects), reads the current and historical values of objects, subscribes to their changes and, where the server allows it, writes values. This binding uses it as the access API that C5.3 requires.
+
+- **B3.1** The system MUST expose an i3X server that satisfies every requirement i3X 1.0 places on servers.
+- **B3.2** The namespace of the common vocabulary (C2.6) MUST be exposed as an i3X Namespace with the same URI. The types of a named extension (C2.5) MUST be exposed in a Namespace of their own.
+- **B3.3** Every type of the common vocabulary MUST be exposed as an i3X Object Type in that Namespace. i3X requires Object Type schemas to be expressed in JSON Schema: when the vocabulary is published in another format, the correspondence between the two MUST be documented.
+- **B3.4** Every shared entity that the API serves under C5.3 MUST be exposed as an i3X Object whose type is the corresponding Object Type.
+- **B3.5** The elementId of such an Object MUST be derived from the identifier of the entity (C2.4) by a documented rule. The rule MUST be deterministic and reversible: the same entity always has the same elementId, and the identifier of the entity can be recovered from it.
+- **B3.6** The timestamp of the value of an Object SHOULD be the time of occurrence (C1.6) of the last event reflected in that value.
+- **B3.7** References between shared entities SHOULD be exposed as i3X relationships.
+- **B3.8** A service that exposes an i3X server for data it does not own is a service like any other: it MUST satisfy C1 to C5. In particular it MUST NOT read the database of another service (C2.3). It SHOULD build the data it serves from the events of the other services rather than by synchronous calls to them. Where it does call them, C1.3 and C1.8 apply: the calls are documented, and the server keeps answering when the services it calls are stopped.
+- **B3.9** The Update methods of i3X are optional in i3X and are not part of this binding. Where they are offered, only the owner modifies the data (C3.3): a service that exposes them for data it does not own MUST pass each write to the owner.
+
+Note on B3.1: in i3X 1.0, a server supports all the exploratory methods, the reading of current values, the history endpoint, and subscriptions with the sync delivery mode. Writing values and the streaming delivery mode are optional. A server whose platform keeps no history is still expected to answer the history endpoint, with a quality that says there is no data.
+
+Note on B3.5: i3X requires an elementId to be unique across the whole address space of a server, types included. Identifiers under C2.4 may only be unique within one type of entity. Hence a rule rather than an equality. Where the identifiers are already unique across the system, the rule can be the identity.
+
+Note on B3.8: each owner may expose an i3X server for its own data, or one dedicated service may expose a single server for the data of several owners. The second case is a facade, and B3.8 is written for it.
+
+What this binding does not cover. i3X models objects and their values. It does not model commands or business transactions: starting a work order or closing a non-conformance is not the writing of a value. The binding therefore covers access to data, which is what C5.3 asks, and not the whole API of a service. It does not replace the events of C1: an i3X subscription tells a client that a value has changed; it is not a business event published under a contract. It does not replace the export of C5.2.
+
+## 9. Checklist
 
 | # | Question | Expected evidence |
 |---|---|---|
@@ -139,16 +203,18 @@ A template for conformance statements is provided in [CONFORMANCE.md](CONFORMANC
 | C5 | Can the customer export everything alone? | Documented full export, executable without the vendor |
 | C5 | Does the customer choose the hosting? | Documented installation on a third-party infrastructure |
 | C5 | What happens to the data when the customer leaves? | Contract terms and export procedure that remain valid after the contract has ended, with the documented period when the vendor hosts |
+| B2 | If the CloudEvents binding is claimed: do events follow it? | Sample events that are valid CloudEvents 1.0 and carry `dataschema`, `time` and `source` as B2 requires |
+| B3 | If the i3X binding is claimed: does the server follow it? | Report of the i3X conformance test suite on the server; the vocabulary namespace and its types visible on the server; the documented elementId rule |
 
-## 9. Examples
+## 10. Examples
 
 - **Satisfies all five**: an MES and a QMS from two different vendors. Each has its own database, publishes its events under versioned contracts in an ISA-95 vocabulary, and offers a full export. The QMS reacts to "part scrapped" without the MES knowing it exists. The ERP is connected through an adapter.
 - **Does not qualify (two out of five at best)**: a monolithic MES plugged into a UNS. Data flows (C1 partly, C5 possibly), but the vocabulary is limited to a topic hierarchy (C2 no), and the functions cannot be deployed separately (C3 and C4 no).
 - **Does not qualify**: a "modular" suite from a single vendor whose modules share one database. The modularity is commercial (C4 in appearance), but C2.3 and C3 are violated.
 
-## 10. Rationale
+## 11. Rationale
 
-### 10.1 KORS and the Unified Namespace
+### 11.1 KORS and the Unified Namespace
 
 A UNS is a single namespace, usually an MQTT broker organized along the ISA-95 hierarchy, where every system in the plant publishes and reads. It has become the reference for connecting machines, sensors and existing systems. It says nothing about how applications are built: a monolithic ERP, a closed MES and a spreadsheet can all be plugged into it. Data will flow; the applications remain what they were.
 
@@ -156,13 +222,13 @@ KORS places the constraint one level up, on the applications themselves. A UNS c
 
 > The UNS answers "how do I bring my data together". KORS answers "how do I build production tools that never need to be integrated with one another".
 
-### 10.2 Why a name
+### 11.2 Why a name
 
 Every vendor already says "modular" and "open", and neither word commits to anything. A precise name with five criteria that a third party can check does commit: a system satisfies them or it does not.
 
 Anyone may build a KORS and say so. This is intentional. The name is meant to become a shared reference, as "UNS" and "composable MES" have, not a mark defended in court.
 
-## 11. Related work and what KORS owes to it
+## 12. Related work and what KORS owes to it
 
 None of the individual properties required by KORS is new. Each has a name and a community that has carried it for years.
 
@@ -181,11 +247,11 @@ None of the individual properties required by KORS is new. Each has a name and a
 
 What KORS adds: the obligation to hold these properties together at the level of production applications, a name for that conjunction, and a definition that a third party can verify.
 
-## 12. Security and safety considerations
+## 13. Security and safety considerations
 
 This specification does not define security mechanisms. Opening contracts and data (C5) does not mean opening access: authentication, authorization per contract, network segmentation between IT and OT, and the protection of personal data remain the responsibility of each implementation and of the regulations that apply to it. A KORS is not a substitute for the safety functions of machines and control systems.
 
-## 13. Open questions
+## 14. Open questions
 
 - **Minimal core of the vocabulary**: which ISA-95 entities are mandatory? Proposal: equipment, material and lot, personnel, work order, process segment, non-conformance.
 - **Use of ISA-95**: this specification cites the concepts and the parts of the standard without reproducing its text.
@@ -193,12 +259,17 @@ This specification does not define security mechanisms. Opening contracts and da
 - **Registry of extensions**: where named sector extensions (C2.5) are published and how their names are kept unique.
 - **Governance**: see [GOVERNANCE.md](GOVERNANCE.md).
 
-## 14. References
+## 15. References
 
 ### Normative
 
 - [RFC 2119] S. Bradner, *Key words for use in RFCs to Indicate Requirement Levels*, BCP 14, RFC 2119, March 1997. https://www.rfc-editor.org/rfc/rfc2119
 - [RFC 8174] B. Leiba, *Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words*, BCP 14, RFC 8174, May 2017. https://www.rfc-editor.org/rfc/rfc8174
+
+The two references below are normative only for a system that claims the corresponding binding (section 8).
+
+- [CLOUDEVENTS] CNCF, *CloudEvents*, version 1.0.2. https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md
+- [I3X] CESMII, *i3X 1.0*: *Implementation Guide* and *RFC 001, Common API for Industrial Information Interface eXchange (i3X)*, 2026. https://github.com/cesmii/i3X/tree/1.0 (overview at https://www.i3x.dev)
 
 ### Informative
 
@@ -211,12 +282,10 @@ This specification does not define security mechanisms. Opening contracts and da
 - [SCS] Self-Contained Systems. https://scs-architecture.org
 - [MACH] MACH Alliance. https://machalliance.org
 - [OPAS] The Open Group, *O-PAS Standard (Open Process Automation Standard)*. https://www.opengroup.org/forum/open-process-automation-forum
-- [I3X] CESMII, *i3X 1.0*, 2026. https://i3x.dev
-- [CLOUDEVENTS] CNCF, *CloudEvents*. https://cloudevents.io
 - [ASYNCAPI] *AsyncAPI Specification*. https://www.asyncapi.com
 - [DATAACT] Regulation (EU) 2023/2854 of the European Parliament and of the Council of 13 December 2023 (Data Act). https://eur-lex.europa.eu/eli/reg/2023/2854/oj
 
-## 15. Attribution
+## 16. Attribution
 
 © 2026 Sean Lamet and the KORS contributors. This document is licensed under the [Creative Commons Attribution 4.0 International License](LICENSE). To reuse it, credit:
 

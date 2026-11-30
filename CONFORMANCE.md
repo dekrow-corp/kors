@@ -8,7 +8,7 @@ A conformance claim:
 
 1. names the version of the specification ("KORS 0.1");
 2. states its scope: which services, in which deployment;
-3. points to the evidence listed in the [checklist](SPEC.md#8-checklist);
+3. points to the evidence listed in the [checklist](SPEC.md#9-checklist);
 4. lists every SHOULD requirement that is not satisfied, with the reason;
 5. does not state or imply verification or endorsement by the authors of the specification.
 

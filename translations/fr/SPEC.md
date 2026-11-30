@@ -187,7 +187,7 @@ Cette spécification ne définit pas de mécanisme de sécurité. Ouvrir les con
 
 ## 14. Références
 
-Voir la [section 14 de la version anglaise](../../SPEC.md#14-references).
+Voir la [section 15 de la version anglaise](../../SPEC.md#15-references).
 
 ## 15. Attribution
 
