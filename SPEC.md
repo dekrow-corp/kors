@@ -90,9 +90,11 @@ Note: C2.6 does not prescribe the format (section 6). The namespace URI identifi
 
 - **C5.1** The vocabulary and the contracts MUST be documented and accessible to the customer without condition.
 - **C5.2** The customer MUST be able to export all of its data in a documented format, without intervention from the vendor.
-- **C5.3** A documented access API MUST exist. It SHOULD follow an open standard where one covers the need (for example i3X for access to contextualized data).
+- **C5.3** A documented access API MUST exist. As a minimum, it MUST allow a client to discover the types of the common vocabulary and to read the shared entities. It SHOULD follow an open standard where one covers the need; the i3X binding (section 8) is one way to do so.
 - **C5.4** The system MUST be hostable on an infrastructure chosen by the customer.
 - **C5.5** The end of the contractual relationship, whatever its cause, MUST NOT deprive the customer of its data. The export of C5.2 MUST remain available after the contract has ended: for a documented period when the vendor hosts the system, and without time limit when the customer hosts it.
+
+Note: C5.3 does not say which service serves the API. In a system with no shared database (C2.3), each owner may serve its own data, or a dedicated service may serve the data of several owners. In both cases the service that serves the API is a service like any other and satisfies C1 to C5.
 
 ## 5. The boundary
 
@@ -201,6 +203,7 @@ What this binding does not cover. i3X models objects and their values. It does n
 | C4 | Is each service usable on its own? | Demonstration of one service deployed in isolation |
 | C4 | Does adding a service require modifying the others? | A service added by subscription only |
 | C5 | Can the customer export everything alone? | Documented full export, executable without the vendor |
+| C5 | Can a client discover the vocabulary and read the shared entities through an API? | API documentation; a recorded session that lists the types of the vocabulary and reads shared entities |
 | C5 | Does the customer choose the hosting? | Documented installation on a third-party infrastructure |
 | C5 | What happens to the data when the customer leaves? | Contract terms and export procedure that remain valid after the contract has ended, with the documented period when the vendor hosts |
 | B2 | If the CloudEvents binding is claimed: do events follow it? | Sample events that are valid CloudEvents 1.0 and carry `dataschema`, `time` and `source` as B2 requires |

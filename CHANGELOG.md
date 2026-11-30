@@ -11,6 +11,10 @@ Requirements added:
 - **C1.8** (new): each service MUST document its main function and every synchronous dependency it has on another service. This makes C1.3 testable; the text of C1.3 is unchanged. The checklist gains the corresponding evidence, and the isolation test now refers to the documented main function.
 - **C2.6** (new): the common vocabulary MUST be published in a machine-readable, versioned form, under a namespace identified by a URI, and every deviation from the model it derives from MUST be recorded in that form. The format stays free; section 6 says so. The checklist gains the corresponding evidence.
 
+Requirements changed:
+
+- **C5.3** (text changed, same identifier). The requirement that a documented access API MUST exist is kept. Added: as a minimum, the API MUST allow a client to discover the types of the common vocabulary and to read the shared entities. The SHOULD on following an open standard is kept; the example of i3X is replaced by a reference to the i3X binding. A note says that C5.3 does not prescribe which service serves the API. The checklist gains a row for C5.3. This change is stricter: a system whose API met C5.3 in 0.1 without offering type discovery and entity reads does not meet C5.3 in 0.2.
+
 Sections added:
 
 - **Section 8, Bindings** (new, normative). A binding is a named way to satisfy one or more requirements with an existing standard. No binding is required; a system that claims one MUST satisfy all its rules. New identifiers:
