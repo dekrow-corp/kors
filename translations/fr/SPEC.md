@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Version** | 0.2 (brouillon public) |
-| **Date** | TODO(release) |
+| **Date** | 30 novembre 2026 |
 | **Auteur** | Sean Lamet, pour Dekrow |
 | **Licence** | [CC BY 4.0](../../LICENSE) |
 | **Source de référence** | https://github.com/dekrow-corp/kors |

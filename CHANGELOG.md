@@ -2,7 +2,7 @@
 
 All changes to the KORS specification are recorded here, most recent first.
 
-## 0.2, TODO(release)
+## 0.2, 30 November 2026
 
 The five criteria are unchanged. No requirement identifier of version 0.1 is renumbered or reused.
 

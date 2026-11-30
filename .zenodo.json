@@ -2,7 +2,7 @@
   "title": "KORS, Kernel for Operations and Resources System: Specification",
   "description": "KORS names an architecture property of production management applications (MES, QMS, CMMS, DMS, PLM and other ISA-95 Level 3 applications). A system is KORS if it satisfies five criteria: event-based communication, a common vocabulary at the boundaries, autonomy of each service, modular adoption and open data. This record archives the specification, its conformance rules, its governance and the JSON Schema of the conformance manifest. The texts are licensed under CC BY 4.0; the schemas in the schemas directory are licensed under Apache-2.0.",
   "version": "0.2",
-  "publication_date": "TODO(release)",
+  "publication_date": "2026-11-30",
   "upload_type": "publication",
   "publication_type": "report",
   "creators": [

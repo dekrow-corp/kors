@@ -25,11 +25,8 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.24351683
     description: "Version 0.1"
-  - type: doi
-    value: "TODO(release)"
-    description: "Version 0.2"
 version: "0.2"
-date-released: "TODO(release)"
+date-released: 2026-11-30
 license: CC-BY-4.0
 url: "https://github.com/dekrow-corp/kors"
 repository-code: "https://github.com/dekrow-corp/kors"
@@ -52,8 +49,7 @@ preferred-citation:
   institution:
     name: Dekrow
   version: "0.2"
-  year: "TODO(release)"
-  month: "TODO(release)"
-  doi: "TODO(release)"
+  year: 2026
+  month: 11
   url: "https://github.com/dekrow-corp/kors"
   license: CC-BY-4.0

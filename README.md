@@ -51,7 +51,7 @@ No binding is required. A system that claims one satisfies all its rules. KORS a
 
 ## Origin
 
-KORS was conceived and named by Sean Lamet in 2026. This repository is its first publication and its reference: version 0.1 was released on 18 November 2026. The current version is 0.2, released on TODO(release).
+KORS was conceived and named by Sean Lamet in 2026. This repository is its first publication and its reference: version 0.1 was released on 18 November 2026. The current version is 0.2, released on 30 November 2026.
 
 It is published by [Dekrow](https://dekrow.com) ([dekrow-corp](https://github.com/dekrow-corp) on GitHub), which is its first user, not its owner.
 
@@ -68,7 +68,6 @@ The schemas in [schemas/](schemas/) are the exception. They are meant to be embe
 Each release is archived on Zenodo with a DOI:
 
 - All versions: [10.5281/zenodo.24351682](https://doi.org/10.5281/zenodo.24351682)
-- Version 0.2: TODO(release)
 - Version 0.1: [10.5281/zenodo.24351683](https://doi.org/10.5281/zenodo.24351683)
 
 To cite a precise version, use its DOI or [CITATION.cff](CITATION.cff).

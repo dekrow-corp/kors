@@ -55,7 +55,7 @@ Seuls ce fichier et la spécification sont traduits. Les autres fichiers sont en
 
 ## Origine
 
-KORS a été conçu et nommé par Sean Lamet en 2026. Ce dépôt en est la première publication et la référence : la version 0.1 a été publiée le 18 novembre 2026. La version courante est la 0.2, publiée le TODO(release).
+KORS a été conçu et nommé par Sean Lamet en 2026. Ce dépôt en est la première publication et la référence : la version 0.1 a été publiée le 18 novembre 2026. La version courante est la 0.2, publiée le 30 novembre 2026.
 
 Il est publié par [Dekrow](https://dekrow.com) ([dekrow-corp](https://github.com/dekrow-corp) sur GitHub), qui en est le premier utilisateur, pas le propriétaire.
 
@@ -72,7 +72,6 @@ Les schémas de [schemas/](../../schemas/) font exception. Ils sont faits pour �
 Chaque version est archivée sur Zenodo avec un DOI :
 
 - Toutes versions : [10.5281/zenodo.24351682](https://doi.org/10.5281/zenodo.24351682)
-- Version 0.2 : TODO(release)
 - Version 0.1 : [10.5281/zenodo.24351683](https://doi.org/10.5281/zenodo.24351683)
 
 Pour citer une version précise, utilisez son DOI ou [CITATION.cff](../../CITATION.cff).

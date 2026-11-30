@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Version** | 0.2 (public draft) |
-| **Date** | TODO(release) |
+| **Date** | 30 November 2026 |
 | **Author** | Sean Lamet, for Dekrow |
 | **License** | [CC BY 4.0](LICENSE) |
 | **Canonical source** | https://github.com/dekrow-corp/kors |
