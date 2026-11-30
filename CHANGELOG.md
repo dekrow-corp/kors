@@ -9,6 +9,7 @@ The five criteria are unchanged. No requirement identifier of version 0.1 is ren
 Requirements added:
 
 - **C1.8** (new): each service MUST document its main function and every synchronous dependency it has on another service. This makes C1.3 testable; the text of C1.3 is unchanged. The checklist gains the corresponding evidence, and the isolation test now refers to the documented main function.
+- **C2.6** (new): the common vocabulary MUST be published in a machine-readable, versioned form, under a namespace identified by a URI, and every deviation from the model it derives from MUST be recorded in that form. The format stays free; section 6 says so. The checklist gains the corresponding evidence.
 
 ## 0.1, 18 November 2026
 

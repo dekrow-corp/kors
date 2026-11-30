@@ -67,6 +67,9 @@ Note: C1.8 is what makes C1.3 testable. The main function a service declares is 
 - **C2.3** Each service remains free in its internal model and its persistence. There MUST NOT be a database shared between services.
 - **C2.4** Identifiers of shared entities MUST be stable and unambiguous from one service to another.
 - **C2.5** Sector extensions (EN 9100, IATF 16949...) MAY enrich the vocabulary as named extensions, without modifying the core.
+- **C2.6** The common vocabulary MUST be published in a machine-readable, versioned form, under a namespace identified by a URI. Every deviation from the model it derives from MUST be recorded in that published form.
+
+Note: C2.6 does not prescribe the format (section 6). The namespace URI identifies the vocabulary; it does not have to resolve to a document.
 
 ### C3. Autonomy of each service
 
@@ -106,6 +109,7 @@ A KORS rarely lives alone: the plant has an ERP, machines, sometimes a historian
 - That the code of the services be open source. Only the data, the vocabulary and the contracts must be open.
 - The presence of a UNS.
 - A particular contract description format. CloudEvents, AsyncAPI, Protocol Buffers, JSON Schema or any other documented format is acceptable.
+- A particular format for the common vocabulary. JSON Schema, Protocol Buffers or any other documented, machine-readable format is acceptable.
 
 ## 7. Conformance
 
@@ -126,6 +130,7 @@ A template for conformance statements is provided in [CONFORMANCE.md](CONFORMANC
 | C1 | Does a service keep working when another is stopped? | Test: stop one service, verify that the others still perform their documented main function |
 | C1 | Can an event be identified and traced to its source? | Sample events showing identifier, type, contract version, occurrence time and publisher |
 | C2 | Do contracts refer to a documented common vocabulary? | Published vocabulary, deviations from ISA-95 listed |
+| C2 | Can a program read the vocabulary? | Vocabulary published in a machine-readable form, with its version and its namespace URI; deviations recorded in that same form |
 | C2 | Is there a database shared between services? | Deployment diagram: one database per service |
 | C3 | Can a service be upgraded on its own? | Upgrade procedure for one service without redeploying the others |
 | C3 | What happens when a contract changes? | Versioning policy and support period |
