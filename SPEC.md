@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Version** | 0.1 (first public draft) |
-| **Date** | 18 November 2026 |
+| **Version** | 0.2 (public draft) |
+| **Date** | TODO(release) |
 | **Author** | Sean Lamet, for Dekrow |
 | **License** | [CC BY 4.0](LICENSE) |
 | **Canonical source** | https://github.com/dekrow-corp/kors |
@@ -11,7 +11,7 @@
 
 ## Status of this document
 
-This is the first public version of the KORS specification. It is a draft: the five criteria are stable, their detailed requirements may still change before version 1.0. Every change is recorded in the [CHANGELOG](CHANGELOG.md). Feedback is welcome through the issue tracker of the canonical repository; see [CONTRIBUTING.md](CONTRIBUTING.md).
+This is version 0.2 of the KORS specification. It replaces version 0.1 of 18 November 2026. It is a draft: the five criteria are stable, their detailed requirements may still change before version 1.0. Every change is recorded in the [CHANGELOG](CHANGELOG.md). Feedback is welcome through the issue tracker of the canonical repository; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## 1. Purpose and scope
 

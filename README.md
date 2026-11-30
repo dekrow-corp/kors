@@ -41,7 +41,7 @@ The full definition, the checklist and the examples are in [SPEC.md](SPEC.md).
 
 ## Origin
 
-KORS was conceived and named by Sean Lamet in 2026. This repository is its first publication and its reference: version 0.1 was released on 18 November 2026.
+KORS was conceived and named by Sean Lamet in 2026. This repository is its first publication and its reference: version 0.1 was released on 18 November 2026. The current version is 0.2, released on TODO(release).
 
 It is published by [Dekrow](https://dekrow.com) ([dekrow-corp](https://github.com/dekrow-corp) on GitHub), which is its first user, not its owner.
 
@@ -56,6 +56,7 @@ The texts in this repository are © 2026 Sean Lamet and the KORS contributors, l
 Each release is archived on Zenodo with a DOI:
 
 - All versions: [10.5281/zenodo.24351682](https://doi.org/10.5281/zenodo.24351682)
+- Version 0.2: TODO(release)
 - Version 0.1: [10.5281/zenodo.24351683](https://doi.org/10.5281/zenodo.24351683)
 
 To cite a precise version, use its DOI or [CITATION.cff](CITATION.cff).
