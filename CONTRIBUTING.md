@@ -12,7 +12,7 @@ Every commit MUST carry a `Signed-off-by` line with your name and e-mail address
 git commit -s -m "Clarify criterion C3.4"
 ```
 
-By signing off, you certify the [Developer Certificate of Origin 1.1](https://developercertificate.org/): you have the right to submit the contribution, and you agree that it is published under the CC BY 4.0 license with the rest of the repository. You keep the copyright in your contribution.
+By signing off, you certify the [Developer Certificate of Origin 1.1](https://developercertificate.org/): you have the right to submit the contribution, and you agree that it is published under the license of the files it touches: CC BY 4.0 for the texts, Apache-2.0 for the schemas in `schemas/`. You keep the copyright in your contribution.
 
 Pull requests without `Signed-off-by` are not merged. A check runs on every pull request.
 

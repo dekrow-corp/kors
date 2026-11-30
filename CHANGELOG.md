@@ -10,6 +10,10 @@ Requirements added:
 
 - **C1.8** (new): each service MUST document its main function and every synchronous dependency it has on another service. This makes C1.3 testable; the text of C1.3 is unchanged. The checklist gains the corresponding evidence, and the isolation test now refers to the documented main function.
 - **C2.6** (new): the common vocabulary MUST be published in a machine-readable, versioned form, under a namespace identified by a URI, and every deviation from the model it derives from MUST be recorded in that form. The format stays free; section 6 says so. The checklist gains the corresponding evidence.
+- **7.6** (new): a conformance claim MUST be accompanied by a machine-readable manifest that conforms to the JSON Schema published in the repository, `schemas/kors-conformance.schema.json`.
+- **7.7** (new): the manifest MUST list every binding claimed. A binding that is not listed is not claimed.
+
+Conformance remains self-declared (7.4 is unchanged). A manifest that validates is well formed, not verified.
 
 Requirements changed:
 
@@ -23,6 +27,8 @@ Sections added:
   - **B3.1 to B3.9**: i3X binding for C5.3: the i3X capabilities expected, the vocabulary namespace, the elementId rule, and the rule for a service that exposes data it does not own.
 - Section 3 defines "binding". Section 6 says that no binding is required.
 - The former sections 8 to 15 are now sections 9 to 16. Section 7 keeps its number, so clauses 7.1 to 7.5 keep theirs. The only change to their text is the cross-reference in 7.3, which now points to section 9 (checklist).
+- `schemas/`: JSON Schema of the conformance manifest and a fictional example. The schemas are licensed under Apache-2.0; the texts stay under CC BY 4.0.
+- CONFORMANCE.md: rules for the manifest and for bindings, updated statement template.
 - References: CloudEvents and i3X now point to the exact versions the bindings target, and are normative for a system that claims the corresponding binding.
 
 ## 0.1, 18 November 2026

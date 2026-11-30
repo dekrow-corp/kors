@@ -32,6 +32,7 @@ The full definition, the checklist and the examples are in [SPEC.md](SPEC.md).
 |---|---|
 | [SPEC.md](SPEC.md) | The specification: definitions, the five criteria, conformance, checklist, related work |
 | [CONFORMANCE.md](CONFORMANCE.md) | How to state that a system is KORS, with a statement template |
+| [schemas/](schemas/) | JSON Schema of the conformance manifest, with an example (Apache-2.0) |
 | [CHANGELOG.md](CHANGELOG.md) | Every change to the specification, version by version |
 | [GOVERNANCE.md](GOVERNANCE.md) | Who maintains the specification, how it changes, how the name is used |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to propose a change |
@@ -52,6 +53,8 @@ KORS does not claim to have invented its building blocks. Events, a shared ISA-9
 The texts in this repository are © 2026 Sean Lamet and the KORS contributors, licensed under the [Creative Commons Attribution 4.0 International License](LICENSE) (CC BY 4.0). You may copy, translate and adapt them, including for commercial purposes, provided you credit the origin, link to the license and indicate any changes:
 
 > KORS, Kernel for Operations and Resources System. Sean Lamet / Dekrow, 2026. https://github.com/dekrow-corp/kors, CC BY 4.0.
+
+The schemas in [schemas/](schemas/) are the exception. They are meant to be embedded in tools, so they are licensed under the [Apache License, Version 2.0](schemas/LICENSE). In short: texts are CC BY 4.0, schemas are Apache-2.0.
 
 Each release is archived on Zenodo with a DOI:
 

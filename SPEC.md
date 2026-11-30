@@ -41,6 +41,7 @@ Each requirement has a stable identifier (C1.1, C3.4, B2.3...). Identifiers are 
 - **Boundary**: the point where a system that is not KORS exchanges with a KORS.
 - **Adapter**: a service that sits on a boundary and translates between an external system and the common vocabulary.
 - **Binding**: a named way to satisfy one or more requirements with an existing standard (section 8). No binding is required.
+- **Manifest**: the machine-readable part of a conformance claim (clause 7.6).
 - **Customer**: the organization whose production the system manages and whose data it holds.
 - **Vendor**: the organization that supplies one or more services. A system may have several vendors, and the customer may be its own vendor.
 
@@ -122,6 +123,10 @@ A KORS rarely lives alone: the plant has an ERP, machines, sometimes a historian
 - **7.3** A conformance claim MUST state the version of the specification, the scope of the claim (which services, which deployment) and where the evidence of section 9 can be consulted.
 - **7.4** Conformance is self-declared. This specification defines no certification body and no mark. A claim MUST NOT state or imply that it has been verified or endorsed by the authors of this specification.
 - **7.5** Conformance is a property of a deployed system, not of a single product. A product on its own can be described as "designed for KORS" if it satisfies every requirement that applies to an individual service.
+- **7.6** A conformance claim MUST be accompanied by a machine-readable manifest. The manifest MUST conform to the JSON Schema [JSONSCHEMA] published in the canonical repository for the version claimed: [schemas/kors-conformance.schema.json](schemas/kors-conformance.schema.json).
+- **7.7** The manifest MUST list every binding claimed (section 8). A binding that is not listed is not claimed.
+
+The manifest does not change clause 7.4. Conformance remains self-declared: a manifest that validates against the schema is well formed, not verified.
 
 A template for conformance statements is provided in [CONFORMANCE.md](CONFORMANCE.md).
 
@@ -208,6 +213,7 @@ What this binding does not cover. i3X models objects and their values. It does n
 | C5 | What happens to the data when the customer leaves? | Contract terms and export procedure that remain valid after the contract has ended, with the documented period when the vendor hosts |
 | B2 | If the CloudEvents binding is claimed: do events follow it? | Sample events that are valid CloudEvents 1.0 and carry `dataschema`, `time` and `source` as B2 requires |
 | B3 | If the i3X binding is claimed: does the server follow it? | Report of the i3X conformance test suite on the server; the vocabulary namespace and its types visible on the server; the documented elementId rule |
+| 7.6 | Is the claim accompanied by a manifest? | Manifest that validates against the published schema and lists the bindings claimed |
 
 ## 10. Examples
 
@@ -268,6 +274,7 @@ This specification does not define security mechanisms. Opening contracts and da
 
 - [RFC 2119] S. Bradner, *Key words for use in RFCs to Indicate Requirement Levels*, BCP 14, RFC 2119, March 1997. https://www.rfc-editor.org/rfc/rfc2119
 - [RFC 8174] B. Leiba, *Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words*, BCP 14, RFC 8174, May 2017. https://www.rfc-editor.org/rfc/rfc8174
+- [JSONSCHEMA] *JSON Schema*, Draft 2020-12. https://json-schema.org/draft/2020-12
 
 The two references below are normative only for a system that claims the corresponding binding (section 8).
 
@@ -295,3 +302,5 @@ The two references below are normative only for a system that claims the corresp
 > KORS, Kernel for Operations and Resources System. Sean Lamet / Dekrow, 2026. https://github.com/dekrow-corp/kors, CC BY 4.0.
 
 If you modify the text, say so, and do not present the modified text as the KORS specification.
+
+The schemas in [schemas/](schemas/) are not covered by this license. They are licensed under the [Apache License, Version 2.0](schemas/LICENSE).

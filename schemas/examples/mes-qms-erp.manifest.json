@@ -1,0 +1,196 @@
+{
+  "$schema": "../kors-conformance.schema.json",
+  "specVersion": "0.2",
+  "system": {
+    "name": "Example Plant production system",
+    "deployment": "Machining workshop, production environment, hosted by the customer on its own servers",
+    "description": "Fictional example. An MES and a QMS from two different vendors, and an adapter to the ERP of the plant. Every organization, product and address in this file is invented."
+  },
+  "declaredBy": {
+    "organization": "Example Plant",
+    "contact": "it@plant.example",
+    "url": "https://plant.example"
+  },
+  "date": "2027-01-15",
+  "statement": "https://docs.plant.example/kors/statement",
+  "services": [
+    {
+      "name": "mes",
+      "vendor": "Vendor A",
+      "mainFunction": "Track work orders on the shop floor: start, progress, quantities, scrap and completion.",
+      "synchronousDependencies": [],
+      "publishedContracts": [
+        {
+          "name": "work-order-started",
+          "version": "1",
+          "url": "https://docs.vendor-a.example/contracts/work-order-started/v1",
+          "kind": "event"
+        },
+        {
+          "name": "work-order-completed",
+          "version": "1",
+          "url": "https://docs.vendor-a.example/contracts/work-order-completed/v1",
+          "kind": "event"
+        },
+        {
+          "name": "part-scrapped",
+          "version": "2",
+          "url": "https://docs.vendor-a.example/contracts/part-scrapped/v2",
+          "kind": "event"
+        },
+        {
+          "name": "mes-access-api",
+          "version": "1",
+          "url": "https://docs.vendor-a.example/api/v1",
+          "kind": "api"
+        }
+      ]
+    },
+    {
+      "name": "qms",
+      "vendor": "Vendor B",
+      "mainFunction": "Record and process non-conformances, from their opening to their closure.",
+      "synchronousDependencies": [
+        {
+          "service": "mes",
+          "purpose": "Reads the history of a work order to display it next to a non-conformance. When the MES is unavailable, the non-conformance is opened and processed without that history."
+        }
+      ],
+      "publishedContracts": [
+        {
+          "name": "non-conformance-opened",
+          "version": "1",
+          "url": "https://docs.vendor-b.example/contracts/non-conformance-opened/v1",
+          "kind": "event"
+        },
+        {
+          "name": "non-conformance-closed",
+          "version": "1",
+          "url": "https://docs.vendor-b.example/contracts/non-conformance-closed/v1",
+          "kind": "event"
+        },
+        {
+          "name": "qms-access-api",
+          "version": "1",
+          "url": "https://docs.vendor-b.example/api/v1",
+          "kind": "api"
+        }
+      ]
+    },
+    {
+      "name": "erp-adapter",
+      "vendor": "Example Plant",
+      "mainFunction": "Translate the production orders of the ERP into work order events in the common vocabulary, and report completed quantities back to the ERP.",
+      "synchronousDependencies": [],
+      "publishedContracts": [
+        {
+          "name": "work-order-released",
+          "version": "1",
+          "url": "https://docs.plant.example/contracts/work-order-released/v1",
+          "kind": "event"
+        }
+      ]
+    }
+  ],
+  "externalSystems": [
+    {
+      "name": "Plant ERP",
+      "kind": "ERP",
+      "adapter": "erp-adapter"
+    }
+  ],
+  "vocabulary": {
+    "namespaceUri": "https://vocabulary.plant.example/production",
+    "version": "1.2",
+    "url": "https://docs.plant.example/vocabulary/1.2/vocabulary.schema.json",
+    "format": "JSON Schema",
+    "derivedFrom": "ISA-95 / IEC 62264, Parts 2 and 4"
+  },
+  "bindings": [
+    {
+      "name": "cloudevents",
+      "standardVersion": "1.0",
+      "evidence": [
+        {
+          "description": "One sample event per published contract, with the attributes required by B2.",
+          "url": "https://docs.plant.example/kors/evidence/sample-events",
+          "requirements": ["B2.1", "B2.2", "B2.3", "B2.4", "B2.5"]
+        }
+      ]
+    }
+  ],
+  "evidence": {
+    "C1": [
+      {
+        "description": "List of the published event contracts, with their versions.",
+        "url": "https://docs.plant.example/kors/evidence/contracts",
+        "requirements": ["C1.1", "C1.2"]
+      },
+      {
+        "description": "Isolation test: each service is stopped in turn; the others keep performing the main function stated in this manifest.",
+        "url": "https://docs.plant.example/kors/evidence/isolation-test",
+        "requirements": ["C1.3", "C1.8"]
+      },
+      {
+        "description": "Sample events showing identifier, type, contract version, occurrence time and publisher.",
+        "url": "https://docs.plant.example/kors/evidence/sample-events",
+        "requirements": ["C1.6"]
+      }
+    ],
+    "C2": [
+      {
+        "description": "Published vocabulary, with its deviations from ISA-95 recorded in the same file.",
+        "url": "https://docs.plant.example/vocabulary/1.2/vocabulary.schema.json",
+        "requirements": ["C2.1", "C2.2", "C2.4", "C2.6"]
+      },
+      {
+        "description": "Deployment diagram: one database per service.",
+        "url": "https://docs.plant.example/kors/evidence/deployment",
+        "requirements": ["C2.3"]
+      }
+    ],
+    "C3": [
+      {
+        "description": "Upgrade procedure of each service, run without redeploying the others.",
+        "url": "https://docs.plant.example/kors/evidence/upgrades",
+        "requirements": ["C3.1", "C3.2"]
+      },
+      {
+        "description": "Contract versioning policy and support period of each vendor.",
+        "url": "https://docs.plant.example/kors/evidence/versioning",
+        "requirements": ["C3.4"]
+      }
+    ],
+    "C4": [
+      {
+        "description": "The MES ran alone for eight months before the QMS was added. The QMS was added by subscription to the events of the MES, with no change to the MES.",
+        "url": "https://docs.plant.example/kors/evidence/adoption",
+        "requirements": ["C4.1", "C4.2", "C4.3"]
+      }
+    ],
+    "C5": [
+      {
+        "description": "Full export procedure of each service, run by the customer alone.",
+        "url": "https://docs.plant.example/kors/evidence/export",
+        "requirements": ["C5.2", "C5.5"]
+      },
+      {
+        "description": "Access API of each service: discovery of the vocabulary types and reading of the shared entities the service owns.",
+        "url": "https://docs.plant.example/kors/evidence/api",
+        "requirements": ["C5.1", "C5.3"]
+      },
+      {
+        "description": "Installation guide on the infrastructure of the customer.",
+        "url": "https://docs.plant.example/kors/evidence/hosting",
+        "requirements": ["C5.4"]
+      }
+    ]
+  },
+  "deviations": [
+    {
+      "requirement": "C5.3",
+      "deviation": "The access APIs are documented HTTP APIs specific to each vendor. They do not follow an open standard.",
+      "reason": "Neither vendor offers an i3X server yet. Both APIs cover the minimum of C5.3."
+    }
+  ]
+}
